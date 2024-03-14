@@ -43,3 +43,31 @@ You might have two nodes - Node A and Node B. Both nodes have some data, and tha
 9. The master node has the ability to update the states of the cluster. Here, one important thing needs to be noted that only a master node can do this.
 10. Each cluster and nodes have a unique name, which helps to identify them. The "elasticsearch" is the default name of the cluster, and "UUID (Universally Unique Identifier)" is the default name of node.
 11. These unique names help to identify that which virtual or physical machine corresponds to which nodes.
+
+Elasticsearch stores your data in document form. Look at the below example of the data store in elasticsearch.
+
+For example -
+
+{  
+    "name": "Adward",  
+    "country": "California"  
+}  
+
+This data is stored in _source field inside the JSON object as you can see below:
+
+{  
+"_index": "people",  
+"_type": "_doc",  
+"_id": "123",  
+"_version": 1,  
+"_seq_no": 0,  
+"primary_term": 1,  
+"_source": {  
+"name": "Adward",  
+        "country": "California"  
+    }  
+}  
+
+The data is organized within the indices. Because every document within Elasticsearch, stored inside an index. An Index collects all the documents together logically and also provides a configuration option that is related to scalability and availability. So, whenever we need to search for data, execute search queries against the indices.
+
+Elasticsearch architecture is highly scalable due to sharding, unless you are dealing with a large amount of data.
