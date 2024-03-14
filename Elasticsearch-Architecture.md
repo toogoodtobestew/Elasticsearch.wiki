@@ -18,17 +18,18 @@ Each and every node be a part of the cluster. It participates in searching and i
 
 You might have two nodes - Node A and Node B. Both nodes have some data, and that data is a match of the given search query. Here, we need to understand that a node contains the part of your data, which is searched by a search query. The node supports the following operations, such as - indexing and searching for data or manipulating existing data.
 
-Along with this, it is also essential to know that each node within a cluster can handle HTTP requests for the clients who want to send a request to the cluster.
-This can be achieved using the HTTP Rest [API](https://www.javatpoint.com/api-full-form) that a cluster exposes.
-A given node receives that request, which is sent by the client and manages the rest of the task.
-It can also forward the requests using the transport layer to a given node. On the other hand, the HTTP layer is used to communicate with external clients.
-By default, all the nodes accept the HTTP request from the clients.
-In addition, a given node within a cluster knows about each node present in the cluster.
-Scalability requires more than one node, it works efficiently with huge data.
-By default, each node may also assign as Master Node. A master node is a node with additional features. It coordinates all the changes that occur in the cluster, such as - add or remove indexes, add or remove nodes as well as it can also update the states of the cluster.
-The master node has the ability to update the states of the cluster. Here, one important thing needs to be noted that only a master node can do this.
-Each cluster and nodes have a unique name, which helps to identify them. The "elasticsearch" is the default name of the cluster, and "UUID (Universally Unique Identifier)" is the default name of node.
-These unique names help to identify that which virtual or physical machine corresponds to which nodes.
+- Along with this, it is also essential to know that each node within a cluster can handle HTTP requests for the clients who want to send a request to the cluster.
+- This can be achieved using the HTTP Rest [API](https://www.javatpoint.com/api-full-form) that a cluster exposes.
+- A given node receives that request, which is sent by the client and manages the rest of the task.
+- It can also forward the requests using the transport layer to a given node. On the other hand, the HTTP layer is used to communicate with external clients.
+- By default, all the nodes accept the HTTP request from the clients.
+- In addition, a given node within a cluster knows about each node present in the cluster.
+- Scalability requires more than one node, it works efficiently with huge data.
+- By default, each node may also assign as Master Node. A master node is a node with additional features. - It coordinates all the changes that occur in the cluster, such as - add or remove indexes, add or remove nodes as well as it can also update the states of the cluster.
+- The master node has the ability to update the states of the cluster. Here, one important thing needs to be noted that only a master node can do this.
+- Each cluster and nodes have a unique name, which helps to identify them. The "elasticsearch" is the default name of the cluster, and "UUID (Universally Unique Identifier)" is the default name of node.
+- These unique names help to identify that which virtual or physical machine corresponds to which nodes.
+
 Elasticsearch stores your data in document form. Look at the below example of the data store in elasticsearch.
 
 For example -
