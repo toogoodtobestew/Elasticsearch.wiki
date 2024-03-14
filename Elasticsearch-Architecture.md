@@ -34,25 +34,25 @@ Elasticsearch stores your data in document form. Look at the below example of th
 
 For example -
 
-{
-"name": "Adward",
-"country": "California"
-}
+{  
+    "name": "Adward",  
+    "country": "California"  
+}  
 
 This data is stored in _source field inside the JSON object as you can see below:
 
-{
-"_index": "people",
-"_type": "_doc",
-"_id": "123",
-"_version": 1,
-"_seq_no": 0,
-"primary_term": 1,
-"_source": {
-"name": "Adward",
-"country": "California"
-}
-}
+{  
+"_index": "people",  
+"_type": "_doc",  
+"_id": "123",  
+"_version": 1,  
+"_seq_no": 0,  
+"primary_term": 1,  
+"_source": {  
+"name": "Adward",  
+        "country": "California"  
+    }  
+}  
 
 The data is organized within the indices. Because every document within Elasticsearch, stored inside an index. An Index collects all the documents together logically and also provides a configuration option that is related to scalability and availability. So, whenever we need to search for data, execute search queries against the indices.
 
