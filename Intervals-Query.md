@@ -106,6 +106,59 @@ The term is normalized using the search analyzer from this field, unless analyze
 
 **`all_of` rule parameters**
 
+The all_of rule returns matches that span a combination of other rules.
+
+`intervals`
+(Required, array of rule objects) An array of rules to combine. All rules must produce a match in a document for the overall source to match.
+
+`max_gaps`
+(Optional, integer) Maximum number of positions between the matching terms. Intervals produced by the rules further apart than this are not considered matches. Defaults to -1.
+
+If unspecified or set to -1, there is no width restriction on the match. If set to 0, the terms must appear next to each other.
+
+`ordered`
+(Optional, Boolean) If true, intervals produced by the rules should appear in the order in which they are specified. Defaults to false.
+
+`filter`
+(Optional, [interval filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-intervals-query.html#interval_filter) rule object) Rule used to filter returned intervals.
+
 **`any_of` rule parameters**
 
+The any_of rule returns intervals produced by any of its sub-rules.
+
+`intervals`
+(Required, array of rule objects) An array of rules to match.
+
+`filter`
+(Optional, [interval filter](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-intervals-query.html#interval_filter) rule object) Rule used to filter returned intervals.
+
 **`filter` rule parameters**
+
+The filter rule returns intervals based on a query. See [Filter example](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-intervals-query.html#interval-filter-rule-ex) for an example.
+
+`after`
+(Optional, query object) Query used to return intervals that follow an interval from the filter rule.
+
+`before`
+(Optional, query object) Query used to return intervals that occur before an interval from the filter rule.
+
+`contained_by`
+(Optional, query object) Query used to return intervals contained by an interval from the filter rule.
+
+`containing`
+(Optional, query object) Query used to return intervals that contain an interval from the filter rule.
+
+`not_contained_by`
+(Optional, query object) Query used to return intervals that are not contained by an interval from the filter rule.
+
+`not_containing`
+(Optional, query object) Query used to return intervals that do not contain an interval from the filter rule.
+
+`not_overlapping`
+(Optional, query object) Query used to return intervals that do not overlap with an interval from the filter rule.
+
+`overlapping`
+(Optional, query object) Query used to return intervals that overlap with an interval from the filter rule.
+
+`script`
+(Optional, [script object](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-scripting-using.html)) Script used to return matching documents. This script must return a boolean value, true or false. See [Script filters](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-intervals-query.html#interval-script-filter) for an example.
